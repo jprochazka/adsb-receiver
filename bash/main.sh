@@ -288,6 +288,14 @@ else
 fi
 
 
+# PlaneTrack
+if [[ -f /etc/systemd/system/planetrack-feed.service ]]; then
+    feeder_list=("${feeder_list[@]}" 'PlaneTrack Feeder (reinstall/update)' '' OFF)
+else
+    feeder_list=("${feeder_list[@]}" 'PlaneTrack Feeder' '' OFF)
+fi
+
+
 # TheAirTraffic
 if [[ -f /lib/systemd/system/theairtraffic-feed.service && -f /lib/systemd/system/theairtraffic-mlat.service ]]; then
     echo "TheAirTraffic Feeder (reinstall)" >> "${RECEIVER_ROOT_DIRECTORY}/feeder_choices.txt"
@@ -523,6 +531,9 @@ if [[ -s "${RECEIVER_ROOT_DIRECTORY}/feeder_choices.txt" ]]; then
                 ;;
             "Plane Finder Client"*)
                 run_installer "feeders/planefinder.sh"
+                ;;
+            "PlaneTrack Feeder"*)
+                run_installer "feeders/planetrack.sh"
                 ;;
             "TheAirTraffic Feeder"*)
                 run_installer "feeders/theairtraffic.sh"
