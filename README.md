@@ -64,6 +64,7 @@ When setting up the portal you will have to choose between a lite or advanced in
 * FlightAware's PiAware:          https://flightaware.com
 * Flightradar24 Feeder Client:    https://flightradar24.com
 * Fly Italy ADS-B Feeder Client:  https://flyitalyadsb.com
+* Koluje Feeder (readsb only):    https://koluje.pl
 * OpenSky Feeder Client:          https://opensky-network.org
 * Plane Finder ADS-B Client:      https://planefinder.net
 * PlaneTrack Feeder Client:       https://planetrack.ai

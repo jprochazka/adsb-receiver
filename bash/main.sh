@@ -245,6 +245,16 @@ else
 fi
 
 
+# Koluje (needs the readsb decoder)
+if [[ "${chosen_adsb_decoder}" == "readsb" ]]; then
+    if grep -q '^NET_OPTIONS=.*feed\.koluje\.pl,30004' /etc/default/readsb 2>/dev/null; then
+        feeder_list=("${feeder_list[@]}" 'Koluje Feeder (check connection)' '' OFF)
+    else
+        feeder_list=("${feeder_list[@]}" 'Koluje Feeder' '' OFF)
+    fi
+fi
+
+
 # OpenSky Network
 if ! is_package_installed "opensky-feeder"; then
     feeder_list=("${feeder_list[@]}" 'OpenSky Network Feeder' '' OFF)
@@ -525,6 +535,9 @@ if [[ -s "${RECEIVER_ROOT_DIRECTORY}/feeder_choices.txt" ]]; then
                 ;;
             "Fly Italy ADS-B Feeder"*)
                 run_installer "feeders/flyitalyadsb.sh"
+                ;;
+            "Koluje Feeder"*)
+                run_installer "feeders/koluje.sh"
                 ;;
             "OpenSky Network Feeder"*)
                 run_installer "feeders/openskynetwork.sh"
